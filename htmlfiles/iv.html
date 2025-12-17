@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IVRS System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+    h1 {
+      color: #007BFF;
+    }
+    .btn {
+      padding: 10px 20px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 10px;
+      transition: background-color 0.3s ease;
+    }
+    .btn:hover {
+      background-color: #0056b3;
+    }
+    .btn-container {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .press-box {
+      display: inline-block;
+      width: 80px;
+      height: 80px;
+      background-color: #f4f4f4;
+      border-radius: 10px;
+      margin: 10px;
+      font-size: 20px;
+      line-height: 80px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .press-box:hover {
+      background-color: #007BFF;
+      color: white;
+      transform: scale(1.1);
+    }
+    .output {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #f4f4f4;
+      border-radius: 10px;
+      display: inline-block;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>Hospital Management System IVRS</h1>
+  <p>Click the button below to start IVRS.</p>
+  <button class="btn" id="startIVRS">Start IVRS</button>
+
+  <div class="btn-container" id="optionsContainer" style="display: none;">
+    <div class="press-box" id="cardiologist" onclick="handleSelection(1)">1</div>
+    <div class="press-box" id="urologist" onclick="handleSelection(2)">2</div>
+    <div class="press-box" id="neurologist" onclick="handleSelection(3)">3</div>
+    <div class="press-box" id="endocrinologist" onclick="handleSelection(4)">4</div>
+    <div class="press-box" id="orthopedist" onclick="handleSelection(5)">5</div>
+    <div class="press-box" id="dermatologist" onclick="handleSelection(6)">6</div>
+    <div class="press-box" id="gynecologist" onclick="handleSelection(7)">7</div>
+    <div class="press-box" id="pediatrician" onclick="handleSelection(8)">8</div>
+    <div class="press-box" id="pulmonologist" onclick="handleSelection(9)">9</div>
+  </div>
+
+  <div class="output" id="responseOutput">Awaiting interaction...</div>
+
+  <script>
+    const startButton = document.getElementById("startIVRS");
+    const responseOutput = document.getElementById("responseOutput");
+    const optionsContainer = document.getElementById("optionsContainer");
+
+    // Options for IVRS
+    const ivrsOptions = {
+      1: "You selected Cardiologist. Booking appointment...",
+      2: "You selected Urologist. Booking appointment...",
+      3: "You selected Neurologist. Booking appointment...",
+      4: "You selected Endocrinologist. Booking appointment...",
+      5: "You selected Orthopedist. Booking appointment...",
+      6: "You selected Dermatologist. Booking appointment...",
+      7: "You selected Gynecologist. Booking appointment...",
+      8: "You selected Pediatrician. Booking appointment...",
+      9: "You selected Pulmonologist. Booking appointment..."
+    };
+
+    // Start IVRS
+    startButton.addEventListener("click", () => {
+      speak("Welcome to the Hospital Management System. Press 1 for Cardiologist, Press 2 for Urologist, Press 3 for Neurologist, Press 4 for Endocrinologist, Press 5 for Orthopedist, Press 6 for Dermatologist, Press 7 for Gynecologist, Press 8 for Pediatrician, Press 9 for Pulmonologist.");
+      optionsContainer.style.display = "flex";  // Show the options
+    });
+
+    // Function to use Speech Synthesis (Text-to-Speech)
+    function speak(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Handle button selection
+    function handleSelection(option) {
+      const message = ivrsOptions[option];
+      speak(message);
+      responseOutput.textContent = message;
+    }
+  </script>
+</body>
+</html>

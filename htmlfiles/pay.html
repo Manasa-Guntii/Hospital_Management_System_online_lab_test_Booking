@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Page</title>
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fc;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        .btn, .payment-options {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+        .payment-options {
+            background-color: #007bff;
+        }
+        .btn:hover, .payment-options:hover {
+            background-color: #218838;
+        }
+        #qrcode {
+            margin-top: 20px;
+            display: none; /* Hide QR code initially */
+        }
+        #paymentStatus {
+            display: none;
+            margin-top: 20px;
+            font-size: 18px;
+            color: green;
+        }
+        .payment-methods {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+        .payment-methods input {
+            margin: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Pay for Your Appointment</h2>
+    <p>Click the "Pay Now" button and select your payment method:</p>
+
+    <!-- Payment Method Options -->
+    <div class="payment-methods">
+        <input type="radio" id="upi" name="paymentMethod" value="UPI">
+        <label for="upi">UPI</label>
+
+        <input type="radio" id="creditCard" name="paymentMethod" value="Credit Card">
+        <label for="creditCard">Credit Card</label>
+
+        <input type="radio" id="debitCard" name="paymentMethod" value="Debit Card">
+        <label for="debitCard">Debit Card</label>
+    </div>
+
+    <!-- Pay Now Button -->
+    <button class="btn" id="payNowBtn" disabled>Pay Now</button>
+
+    <!-- QR Code Display -->
+    <div id="qrcode"></div>
+
+    <!-- Payment Confirmation -->
+    <div id="paymentStatus">
+        <p>Payment Successful! Thank you for using our service.</p>
+    </div>
+
+</div>
+
+<script>
+// Enable the Pay Now button when a payment method is selected
+document.querySelectorAll('input[name="paymentMethod"]').forEach(function(input) {
+    input.addEventListener('change', function() {
+        document.getElementById("payNowBtn").disabled = false;
+    });
+});
+
+// Function to generate QR Code
+function generateQRCode(paymentLink) {
+    new QRCode(document.getElementById("qrcode"), {
+        text: paymentLink,
+        width: 128,
+        height: 128,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+}
+
+// Function to simulate Payment
+document.getElementById("payNowBtn").addEventListener("click", function() {
+    // Get the selected payment method
+    const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+    // Payment URL based on the selected method (Replace these with actual links in a real-world scenario)
+    let paymentLink = "";
+    if (paymentMethod === "UPI") {
+        paymentLink = "upi://pay?amount=100&booking_id=12345";
+    } else if (paymentMethod === "Credit Card") {
+        paymentLink = "https://paymentgateway.com/pay?method=credit_card&amount=100&booking_id=12345";
+    } else if (paymentMethod === "Debit Card") {
+        paymentLink = "https://paymentgateway.com/pay?method=debit_card&amount=100&booking_id=12345";
+    }
+
+    // Generate QR code for the payment link
+    generateQRCode(paymentLink);
+
+    // Show QR code and simulate payment success after scanning
+    document.getElementById("qrcode").style.display = "block";  // Show QR code
+
+    setTimeout(function() {
+        document.getElementById("paymentStatus").style.display = "block";  // Show payment success message
+        document.getElementById("payNowBtn").style.display = "none";  // Hide Pay Now button
+
+        // Redirect to patientlist.php after 3 seconds
+        window.location.href = "success.html";  // Redirect to patientlist.php
+    }, 5000);  // Simulate payment confirmation after 5 seconds (adjust timing as needed)
+});
+</script>
+
+</body>
+</html>

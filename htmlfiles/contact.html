@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - eLabCare</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #0066cc;
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        header .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 20px;
+        }
+
+        /* Contact Details Section */
+        .contact-details {
+            background-color: white;
+            padding: 50px 0;
+            margin-top: 30px;
+        }
+
+        .contact-details .container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-details .details {
+            width: 45%;
+        }
+
+        .contact-details h2 {
+            font-size: 30px;
+            color: #0066cc;
+            margin-bottom: 20px;
+        }
+
+        .contact-details ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .contact-details li {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .contact-details a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+
+        .lab-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Contact Form Section */
+        .contact-form {
+            background-color: #fff;
+            padding: 50px 0;
+            margin-top: 30px;
+        }
+
+        .contact-form .container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-form h2 {
+            font-size: 30px;
+            color: #0066cc;
+            margin-bottom: 20px;
+        }
+
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .contact-form button {
+            padding: 15px;
+            font-size: 18px;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .contact-form button:hover {
+            background-color: #0066cc;
+        }
+
+        /* Thank You Message Section */
+        .thank-you-message {
+            text-align: center;
+            background-color: #eaf4e2;
+            padding: 50px 0;
+            margin-top: 30px;
+        }
+
+        .thank-you-message h2 {
+            color: #0066cc;
+            font-size: 36px;
+        }
+
+        .thank-you-message p {
+            font-size: 18px;
+            color: #555;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>Get in touch with us for any queries or appointments!</p>
+        </div>
+    </header>
+
+    <!-- Contact Details Section -->
+    <section class="contact-details">
+        <div class="container">
+            <div class="details">
+                <h2>Our Contact Information</h2>
+                <ul>
+                    <li><strong>Email:</strong> <a href="mailto:info@elabcare.com">support@elabcare.com</a></li>
+                    <li><strong>Phone:</strong> +1-123-556-5523</li>
+                    <li><strong>Address:</strong> 123 Medical Lane, Health City, USA</li>
+                </ul>
+            </div>
+
+            <!-- Lab Image -->
+            <div class="lab-image">
+                <img src="elab.png" alt="eLabCare Lab" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-form">
+        <div class="container">
+            <h2>Send Us a Message</h2>
+            <form action="submit_form.php" method="POST" id="contactForm">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Thank You Message Section -->
+    <section class="thank-you-message" id="thankYouMessage" style="display:none;">
+        <h2>Thank You for Your Feedback!</h2>
+        <p>We appreciate your message. Our team will get back to you shortly. In the meantime, feel free to explore our lab services.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 eLabCare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simulating form submission and showing the thank you message
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent actual form submission for demonstration purposes
+            
+            // Hide the contact form
+            document.querySelector('.contact-form').style.display = 'none';
+
+            // Show the thank you message
+            document.getElementById('thankYouMessage').style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>

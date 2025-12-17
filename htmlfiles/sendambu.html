@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambulance Animation with Sound</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background-color: #f0f0f0;
+        }
+
+        /* Ambulance icon animation */
+        .ambulance {
+            font-size: 50px;
+            position: absolute;
+            left: -100px; /* Initial position outside the screen */
+            top: 50%;
+            transform: translateY(-50%);
+            transition: left 3s ease-in-out, transform 0.5s ease;
+        }
+
+        /* Flashing lights for the ambulance */
+        .ambulance.flashing {
+            animation: flashLights 0.5s infinite alternate;
+        }
+
+        /* Create the flashing effect for ambulance lights */
+        @keyframes flashLights {
+            0% { color: red; }
+            100% { color: yellow; }
+        }
+
+        /* Button style */
+        .submit-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+
+        .submit-btn:active {
+            background-color: #388E3C;
+        }
+
+        /* Button clicked sound */
+        .click-sound {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Click to Send Reports to the patients</h1>
+
+    <!-- Submit Button -->
+    <button class="submit-btn" id="submit-btn">Sending Report</button>
+
+    <!-- Ambulance Icon (FontAwesome or an image) -->
+    <div id="ambulance" class="ambulance">
+        <i class="fas fa-ambulance"></i>
+    </div>
+
+    <!-- Audio elements -->
+    <!-- Replace with the path to your custom audio file -->
+    <audio id="ambulance-siren" src="ambulance.mp3" preload="auto"></audio>  <!-- Custom audio file -->
+    <audio id="button-click" src="https://www.soundjay.com/button/beep-09.wav" preload="auto"></audio>  <!-- Button click sound -->
+
+    <script>
+        // Get the button and ambulance elements
+        const submitButton = document.getElementById('submit-btn');
+        const ambulance = document.getElementById('ambulance');
+        const sirenAudio = document.getElementById('ambulance-siren');
+        const buttonClickAudio = document.getElementById('button-click');
+
+        // Function to move ambulance when the button is clicked
+        submitButton.addEventListener('click', function() {
+            // Play button click sound
+            buttonClickAudio.play();
+
+            // Add flashing effect to the ambulance lights
+            ambulance.classList.add('flashing');
+
+            // Play siren sound (this is now your custom audio)
+            sirenAudio.play();
+
+            // Add the move-ambulance class to start the animation
+            ambulance.style.left = '100%'; // Move ambulance from left to right
+
+            // Reset the animation after it completes (3 seconds)
+            setTimeout(function() {
+                ambulance.style.left = '-100px'; // Reset position back off screen
+                ambulance.classList.remove('flashing');
+                sirenAudio.pause(); // Stop the siren after animation completes
+                sirenAudio.currentTime = 0; // Reset the siren sound to start again if clicked next time
+            }, 3000); // Duration of the animation (3 seconds)
+        });
+    </script>
+
+</body>
+</html>
+

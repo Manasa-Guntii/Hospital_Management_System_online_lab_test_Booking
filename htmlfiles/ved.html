@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Video Chat</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    .btn {
+      padding: 10px 20px;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 10px;
+    }
+    .start-btn {
+      background-color: #28a745; /* Green for Start */
+    }
+    .start-btn:hover {
+      background-color: #218838;
+    }
+    .stop-btn {
+      background-color: #dc3545; /* Red for Stop */
+    }
+    .stop-btn:hover {
+      background-color: #c82333;
+    }
+    #videoContainer {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .video-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 45%;
+      background: #f4f4f4;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    video {
+      width: 100%;
+      height: auto;
+      background: black;
+      border-radius: 8px;
+    }
+    .video-label {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>Video Chat with Doctor</h1>
+  <button class="btn start-btn" id="startCall">Start Video Chat</button>
+  <button class="btn stop-btn" id="stopCall" disabled>Stop Video Chat</button>
+
+  <div id="videoContainer">
+    <!-- Local Video -->
+    <div class="video-box">
+      <video id="localVideo" autoplay playsinline muted></video>
+      <div class="video-label">Your Video</div>
+    </div>
+
+    <!-- Doctor's Video -->
+    <div class="video-box">
+      <video id="remoteVideo" autoplay playsinline>
+        <!-- Pre-recorded video file as placeholder -->
+        <source src="vvv.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div class="video-label">Doctor's Video</div>
+    </div>
+  </div>
+
+  <script>
+    const startCallButton = document.getElementById("startCall");
+    const stopCallButton = document.getElementById("stopCall");
+    const localVideo = document.getElementById("localVideo");
+    const remoteVideo = document.getElementById("remoteVideo");
+
+    let localStream;
+
+    // Start video chat
+    startCallButton.addEventListener("click", async () => {
+      try {
+        // Access local media (camera + microphone)
+        localStream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: true
+        });
+
+        // Display local stream
+        localVideo.srcObject = localStream;
+
+        // Simulate doctor's video by playing the pre-recorded video
+        remoteVideo.play();
+
+        // Toggle button states
+        startCallButton.disabled = true;
+        stopCallButton.disabled = false;
+
+      } catch (error) {
+        console.error("Error accessing media devices:", error);
+        alert("Unable to access camera/microphone.");
+      }
+    });
+
+    // Stop video chat
+    stopCallButton.addEventListener("click", () => {
+      // Stop local video stream
+      if (localStream) {
+        localStream.getTracks().forEach(track => track.stop());
+      }
+      localVideo.srcObject = null;
+
+      // Pause and reset the simulated doctor's video
+      remoteVideo.pause();
+      remoteVideo.currentTime = 0;
+
+      // Toggle button states
+      startCallButton.disabled = false;
+      stopCallButton.disabled = true;
+    });
+  </script>
+</body>
+</html>
